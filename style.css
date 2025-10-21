@@ -1,0 +1,183 @@
+* {
+  margin: 0;
+  padding: 0%;
+  box-sizing: border-box;
+}
+
+/*root siginifica a raiz de tudo entao quando nao estiver no light mode sera usado os elementos aplicados pelo root*/
+:root {
+  --text-color: white;
+  --bg-url: url(./assets/bg-mobile.jpg);
+  --borda-color: rgba(255, 255, 255, 0.5);
+  --fundo-color: rgba(255, 255, 255, 0.1);
+  --fundo-color-hover: rgba(255, 255, 255, 0.05);
+  --icon-color: rgba(255, 255, 255, 0.2);
+  --switch-bg-url: url(./assets/moon-stars.svg);
+}
+.light {
+  --text-color: black;
+  --bg-url: url(./assets/bg-mobile-light.jpg);
+  --borda-color: rgba(0, 0, 0, 0.5);
+  --fundo-color: rgba(255, 255, 255, 0.05);
+  --fundo-color-hover: rgba(0, 0, 0, 0.02);
+  --icon-color: rgba(0, 0, 0, 0.1);
+  --switch-bg-url: url(./assets/sun.svg);
+}
+body {
+  background: var(--bg-url) no-repeat top center/cover;
+  height: 100vh;
+}
+body * {
+  font-family: "Inter", sans-serif;
+  color: var(--text-color);
+}
+
+#container {
+  width: 100%;
+  max-width: 580px;
+  margin: 56px auto 0px auto;
+  padding: 0 24px;
+}
+
+/*  Profile */
+#profile {
+  text-align: center;
+  padding: 24px 24px 0px 24px;
+}
+
+#profile img {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 3px solid var(--borda-color);
+  object-fit: cover;
+}
+
+#profile p {
+  font-weight: 500;
+  line-height: 24px;
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+/*switch*/
+#switch {
+  position: relative;
+  width: 64px;
+  margin: 24px auto;
+}
+#switch button {
+  width: 32px;
+  height: 32px;
+  background: white var(--switch-bg-url) no-repeat center;
+  border: 0;
+  border-radius: 50%;
+
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 1;
+  transform: translateY(-50%);
+
+  animation: slide-back 0.3s;
+}
+
+#switch button:hover {
+  outline: 8px solid var(--icon-color);
+}
+.light #switch button {
+  animation: slide-in 0.3s forwards;
+}
+
+#switch span {
+  display: block;
+  width: 64px;
+  height: 24px;
+  background: var(--fundo-color);
+  border: 1px solid var(--borda-color);
+
+  border-radius: 9999px;
+}
+
+/* links */
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 0;
+}
+ul li a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 16px 24px;
+
+  background: var(--fundo-color);
+  border: 1px solid var(--borda-color);
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+
+  text-decoration: none;
+  font-weight: 500;
+
+  transition: background 0.2s;
+}
+
+/* pseudo-selector ( aplica coisa quando o mouse estiver em cima */
+ul li a:hover {
+  background: var(--fundo-color-hover);
+  border: 1.5px solid white;
+}
+
+#social-links {
+  padding: 24px 0;
+  display: flex;
+  justify-content: center;
+  font-size: 24px;
+}
+#social-links a {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  justify-content: center;
+  transition: background 0.2s;
+  border-radius: 50%;
+}
+#social-links a:hover {
+  background: var(--icon-color);
+}
+footer {
+  padding: 24px 0;
+  text-align: center;
+  font-size: 14px;
+}
+
+/*media queries*/
+@media (min-width: 700px) {
+  :root {
+    --bg-url: url(./assets/bg-desktop.jpg);
+  }
+  .light {
+    --bg-url: url(./assets/bg-desktop-light.jpg);
+  }
+  /* animação do botão*/
+  @keyframes slide-in {
+    from {
+      left: 0;
+    }
+    to {
+      left: 50%;
+    }
+  }
+  @keyframes slide-back {
+    from {
+      left: 50%;
+    }
+    to {
+      left: 0%;
+    }
+  }
+}
